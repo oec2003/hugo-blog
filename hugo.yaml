@@ -61,6 +61,9 @@ menus:
     - name: "专栏"
       pageRef: "/topic"
       weight: 40
+    - name: "作品"
+      pageRef: "/works"
+      weight: 45
     - name: "关于"
       pageRef: "/about"
       weight: 50

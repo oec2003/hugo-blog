@@ -1,0 +1,94 @@
+{{ define "main" }}
+{{ $groups := hugo.Data.works }}
+{{ $total := 0 }}
+{{ range $groups }}{{ $total = add $total (len .items) }}{{ end }}
+<div class="portfolio">
+  <header class="folio-title"><h1>我的作品</h1></header>
+  <section class="showcase" aria-label="游戏精选">
+    <div aria-live="polite">
+    {{ range $group := where $groups "id" "games" }}
+      {{ range $i, $item := collections.Reverse $group.items }}
+        <button class="slide" data-open="{{ .id }}" {{ if $i }}hidden{{ end }}>
+          <img src="{{ printf "/works/%s.webp" .id | relURL }}" alt="">
+          <span class="slide-info"><small>✦　精选游戏</small><strong>{{ .title }}</strong>{{ .summary }}</span>
+        </button>
+      {{ end }}
+    {{ end }}
+    </div>
+    <div class="switcher" hidden>
+      <span></span><button aria-label="上一个游戏">‹</button><button aria-label="下一个游戏">›</button>
+    </div>
+  </section>
+  <div class="filters" role="group" aria-label="按分类筛选作品" hidden>
+    <button aria-pressed="true">全部 <small>{{ $total }}</small></button>
+    {{ range $groups }}<button aria-pressed="false">{{ .name }} <small>{{ len .items }}</small></button>{{ end }}
+  </div>
+  {{ range $group := $groups }}
+    <section class="collection {{ $group.id }}" aria-label="{{ .name }}">
+      <h2>{{ .name }}</h2>
+      <div class="work-grid">
+        {{ range $group.items }}
+          <details class="work {{ .id }}" id="{{ .id }}">
+            <summary>
+              {{ template "work-art" (dict "item" . "group" $group.id) }}
+              <span class="copy"><strong>{{ .title }}</strong>{{ .summary }}</span>
+            </summary>
+            <div class="work-body">
+              {{ if .gallery }}
+                <section class="gallery" aria-label="{{ .title }} 界面截图" aria-roledescription="轮播">
+                  {{ range .gallery }}
+                    <figure class="frame" data-caption="{{ .caption }}">
+                      <img loading="lazy" draggable="false" src="{{ printf "/works/%s.webp" .image | relURL }}" alt="{{ .title }}界面">
+                    </figure>
+                  {{ end }}
+                </section>
+              {{ else if .shot }}
+                <img loading="lazy" src="{{ printf "/works/%s.webp" .id | relURL }}" alt="{{ .title }}界面截图">
+              {{ else }}
+                <div class="cover {{ .id }}">{{ template "work-art" (dict "item" . "group" $group.id) }}</div>
+              {{ end }}
+              <div class="info">
+                {{ if and .gallery (gt (len .gallery) 1) }}
+                  <div class="gallery-nav" hidden>
+                    <button aria-label="上一张">‹</button>
+                    {{ range $i, $shot := .gallery }}
+                      <button class="dot" aria-label="第 {{ add $i 1 }} 张，{{ .title }}"></button>
+                    {{ end }}
+                    <button aria-label="下一张">›</button>
+                  </div>
+                {{ end }}
+                <small>{{ $group.name }}</small>
+                <h3>{{ .title }}</h3>
+                <p aria-live="polite">{{ .detail }}</p>
+                {{ range .tags }}<span>{{ . }}</span>{{ end }}
+                {{ if .link }}<a href="{{ .link | relURL }}">{{ .action }} →</a>{{ end }}
+              </div>
+            </div>
+          </details>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+  <dialog class="viewer" aria-labelledby="work-title">
+    <form method="dialog"><button aria-label="关闭详情">×</button></form>
+    <div></div>
+  </dialog>
+</div>
+{{ end }}
+
+{{ define "work-art" }}
+{{ with .item }}
+<span class="art" aria-hidden="true">
+  {{ if eq $.group "games" }}
+    <img class="scene" loading="lazy" src="{{ printf "/works/%s.webp" .id | relURL }}" alt="">
+  {{ else if in (slice "box" "berry" "ops") .id }}
+    <img class="mark" src="{{ printf "/works/%s.webp" .id | relURL }}" alt="">
+  {{ else }}
+    <span class="mark">
+      {{ if .path }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ .path }}"/></svg>
+      {{ else if eq .id "blog" }}冯{{ else }}墨{{ end }}
+    </span>
+  {{ end }}
+</span>
+{{ end }}
+{{ end }}

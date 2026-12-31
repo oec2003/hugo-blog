@@ -22,6 +22,10 @@
   </script>
   {{ $style := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+  {{ if eq .Section "works" }}
+    {{ with resources.Get "css/works.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+    {{ with resources.Get "js/works.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+  {{ end }}
 </head>
 {{ $hasSeries := false }}
 {{ if and .IsPage (eq .Section "posts") .Params.topic .Params.series_chapter }}{{ $hasSeries = true }}{{ end }}

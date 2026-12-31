@@ -1,0 +1,246 @@
+- id: notes
+  name: 阅读记录
+  items:
+    - id: reader
+      title: WeReader
+      gallery:
+        - image: wereader/today
+          title: 今天
+          caption: 昨天读到哪儿了？打开「今天」，就能接着读上次那本书，翻看最近的文档，顺便看看新订阅、划线和卡片。
+        - image: wereader/shelf
+          title: 电子书架
+          caption: 把电脑里的 EPUB、PDF 和 MOBI 加进书架，原文件留在原处。按书名搜索，或筛出读到一半的书继续读。
+        - image: wereader/notes
+          title: 微信读书划线与想法
+          caption: 同步微信读书笔记后，按书名翻看划线。选中一段原文，写下自己的理解，就有了一张带出处的知识卡片。
+        - image: wereader/read
+          title: 微信读书
+          caption: 在 Obsidian 里直接打开微信读书，左边是最近读过的书，右边是正文。WeReader 会记住上次读到的位置。
+        - image: wereader/xiaobot
+          title: 小报童专栏
+          caption: 从侧栏打开小报童，沿着右侧目录跳到感兴趣的章节。读到有启发的地方，随时切回笔记记下想法。
+        - image: wereader/mowen
+          title: 墨问笔记
+          caption: 在墨问里看看朋友在读什么，翻翻关注作者的新笔记，也可以搜一个关键词，找回之前读过的内容。
+        - image: wereader/rss
+          title: RSS 订阅
+          caption: 选一个常读的博客，在文章列表里筛选未读或收藏，右侧直接展开图文。读完这一期，还可以顺手翻看往期周刊。
+      summary: 在 Obsidian 里，把阅读摘录变成写作素材。
+      detail: 订阅的文章、本地电子书和微信读书划线都能在这里翻阅。读到有意思的段落，选中原文，写下自己的理解，就得到一张带出处的知识卡片。写文章时插入卡片，还能回到当时的阅读位置。
+      tags: [RSS 订阅, 阅读批注, 知识卡片]
+      path: M3 5Q8 3 12 6Q16 3 21 5V19Q16 17 12 20Q8 17 3 19Z M12 6V20 M16 4.5V11L17.5 9.5L19 11V4.5
+    - id: berry
+      title: 草莓
+      summary: 给孩子安排一天的学习、运动和休息。
+      detail: 从一张暑假日程表开始。平日照着模板安排，遇到临时活动就单独改当天的计划。晚上一起看看每件事花了多久，再贴上照片，留下一篇当天的图文记录。
+      tags: [iOS, 日程模板, 每日回顾]
+    - id: box
+      title: WeBox
+      gallery:
+        - image: webox/today
+          title: 今日
+          caption: 随手记下一个想法、一段摘录，或一件待办。加上 #标签 和 @事件线，日后就能按主题找回来。
+        - image: webox/timeline
+          title: 时间线
+          caption: 热力图里的每个小格代表一天，颜色越深，记录越多。沿着日期往回翻，也可以只看摘录或想法。
+        - image: webox/events
+          title: 事件线
+          caption: 把不同日期的记录串在一起。比如打开「AI 做的事」，就能从最早的想法一路看到最近的进展，还可以生成总结。
+        - image: webox/connections
+          title: 扩展与连接
+          caption: 把一条记录发到 flomo、墨问或 Get 笔记，也可以通过 MCP Server 连接自己的业务系统。
+      summary: 随手记下想法和待办，按轻重缓急安排。
+      detail: 手机上记下的一句话，回到电脑前可以整理成任务，放进四象限。想知道上周忙了些什么，就沿时间线翻一遍。记录保存在本机，也能通过自己的同步服务在设备间同步。
+      tags: [桌面端, Android, 四象限]
+    - id: lock
+      title: 笔记加密
+      summary: 只锁住笔记中需要保密的段落。
+      detail: 在 Obsidian 里选中需要保密的文字，右键选择「加密所选内容」。加密后，其余正文仍能照常阅读。
+      tags: [选区加密, 临时查看]
+      gallery:
+        - image: lock/select
+          title: 右键加密所选内容
+          caption: 选中需要保密的文字，右键选择「加密所选内容」。
+        - image: lock/password
+          title: 设置密码和提示
+          caption: 输入并确认密码，也可以留一句提示。提示会以明文显示，只能帮助回忆，无法用来恢复原文。
+        - image: lock/locked
+          title: 笔记中的加密片段
+          caption: 加密后，原来的文字会收起，所在位置显示一把小锁和「输入密码查看」按钮。
+        - image: lock/unlock
+          title: 临时查看原文
+          caption: 点击「输入密码查看」，输入这段文字对应的密码，再点「查看原文」，就能临时阅读这段内容。
+      path: M5 10H19V21H5Z M8 10V7A4 4 0 0 1 16 7V10 M12 14V17
+- id: create
+  name: 创作发布
+  items:
+    - id: cast
+      title: WeCast
+      summary: 从选题到成片，在笔记库里做短视频。
+      detail: 把一期视频的参考资料、分镜、标题和封面放在同一个项目下。确定创作方向后，让 Codex 在项目里制作视频，自己负责定稿和跟踪发布进度。
+      tags: [Obsidian, 分镜, 视频制作]
+      path: M3 10H21V20H3Z M3 10L2 6L20 2L21 6Z M7 5L10 8 M13 4L16 7 M11 13L15 15L11 17Z
+      gallery:
+        - image: wecast/board
+          title: 创作看板
+          caption: 从选题库挑一个想法，建成视频卡片。哪一期还在写脚本，哪一期等着录音或发布，打开看板就知道。
+        - image: wecast/covers
+          title: 封面模板
+          caption: 技术、跑步、读书等八个品类各有自己的图标和底纹。做系列视频时，换上本期标题和期号，就能沿用整套封面风格。
+        - image: wecast/script
+          title: 分镜脚本
+          caption: 《为什么需要 Harness》把 160 秒拆成了 24 个镜头。每一行都能对照画面和口播，逐镜调整时长与字幕。
+        - image: wecast/production
+          title: 配音与制作
+          caption: 用分镜脚本生成提词器，录好旁白后，把项目标识交给 Codex 制作视频。回到 WeCast 就能预览成片，检查声音和画面是否同步。
+        - image: wecast/publish
+          title: 发布中心
+          caption: 为抖音、B 站和视频号分别准备文案和素材。在各平台发布后，手动填回作品链接，随时核对还有哪些平台待发布。
+    - id: blog
+      title: 个人博客
+      summary: 把多年写下的文章，整理成可以连读的专栏。
+      detail: 你正在读的这个网站，从 Hexo 迁到了 Hugo。想找某篇旧文可以用站内搜索，想系统读一个主题可以从专栏进入，沿章节目录接着读。
+      tags: [Hugo, 全文搜索, 专栏]
+      shot: true
+      link: /topic/
+      action: 浏览专栏
+    - id: mowen
+      title: 发布到墨问
+      summary: 将 Markdown 笔记连同配图发到墨问。
+      detail: 在 Obsidian 里写好图文，设置标题和标签，选择是否立即公开。发布前可以预览排版，之后修改原稿也能更新同一篇墨问笔记。
+      tags: [Markdown, 图文发布, 更新笔记]
+      gallery:
+        - image: mowen/publish
+          title: 墨问发布预览
+          caption: 在 Obsidian 里设置标题、标签和公开选项，预览正文排版后再发布。
+    - id: hugo
+      title: 发布博客
+      summary: 从当前笔记生成或更新 Hugo 博文。
+      detail: 在 Obsidian 里写好文章，设置英文文件名、分类、标签和专栏。可以先存为草稿，也可以发布后推送到 GitHub，由 Vercel 自动部署。
+      tags: [Hugo, 构建检查, Git]
+      gallery:
+        - image: hugo/publish
+          title: 发布到 Hugo
+          caption: 核对文章标题、发布时间和目标文件，选择是否保存为草稿或推送到 GitHub。
+      path: M4 7L12 2L20 7V17L12 22L4 17Z M9 8V16 M15 8V16 M9 12H15
+    - id: wechat
+      title: 发布微信公众号
+      summary: 从侧边栏把文章送入公众号草稿箱。
+      detail: 在 Obsidian 侧边栏填写标题、作者和摘要，选择正文样式和封面。预览排版后，把文章同步到微信公众号草稿箱，再到后台确认群发。
+      tags: [公众号, 草稿箱]
+      gallery:
+        - image: wechat/publish
+          title: 微信公众号发布面板与笔记原文
+          caption: 对照右侧原文，在左侧设置封面、预览排版并创建公众号草稿。
+      path: M21 3L3 10L10 14L14 21Z M10 14L21 3
+    - id: r2
+      title: 上传图片到 R2
+      summary: 批量上传本地图片，自动替换正文链接。
+      detail: 可以只上传一张图片，也可以一次处理整篇笔记。上传成功后，插件把本地嵌入语法改成指向 Cloudflare R2 的公开图片链接。
+      tags: [Cloudflare R2, 批量上传]
+      path: M6 18A4 4 0 0 1 5 10A7 7 0 0 1 19 11A4 4 0 0 1 18 18 M12 21V11 M8 15L12 11L16 15
+- id: dev
+  name: 研发协作
+  items:
+    - id: ops
+      title: WeOps
+      summary: 在一个桌面工作台里查数据、连服务器、调接口。
+      detail: 按项目收好数据库、SSH 和 API 连接。排查问题时把终端与查询结果左右并排，一边看日志，一边核对数据，也可以打开远程目录传文件。
+      tags: [SQL, SSH, REST API]
+      gallery:
+        - image: weops/overview
+          title: 项目概览
+          caption: 打开项目就能看到各类连接的数量。要调接口、查数据或登录服务器，可以直接从常用入口进入。
+        - image: weops/resources
+          title: 按项目管理连接
+          caption: 展开项目，数据库、SSH 连接和本地目录都在左侧。切换项目时，可以沿用同一套分类查找资源。
+        - image: weops/sql
+          title: SQL 表名补全
+          caption: 写查询时，输入表名的前几个字符，就能从当前数据库的候选表中选择。
+        - image: weops/results
+          title: 复制和导出查询结果
+          caption: 右键选中一行，可以复制为 JSON、INSERT 或 UPDATE 语句。需要整份结果时，可以导出 CSV。
+        - image: weops/ssh
+          title: 新建 SSH 连接
+          caption: 填好主机和端口，选择密钥、密码或 SSH 代理进行认证。保存前可以先测试连接。
+        - image: weops/sftp
+          title: 从 SSH 打开远程文件
+          caption: 右键点击已保存的主机，既能连接终端，也能用同一份配置打开 SFTP 文件浏览器。
+        - image: weops/files
+          title: 双栏文件浏览
+          caption: 左边是本地目录，右边是远程目录。传文件前，可以对照两边的文件名、大小和修改时间。
+        - image: weops/tools
+          title: 开发工具箱
+          caption: 粘贴一段 JSON，检查格式并展开或压缩。左侧还可以切换到时间戳转换、URL 编解码和 Cron 解析等工具。
+        - image: weops/snippets
+          title: 片段库
+          caption: 把常用命令、脚本和 SQL 存成片段，加上标签。通用的放在全局，项目专用的留在对应项目里。
+        - image: weops/search
+          title: 快速查找片段
+          caption: 在当前工作区调出搜索框，预览匹配的命令或查询语句，按回车就能复制。
+    - id: s2
+      title: ICAN S2 V10 低代码平台
+      summary: 通过可视化设计器搭建业务应用。
+      detail: 以一张审批单为例，先设计表单字段和列表，再把审批节点串成流程。业务人员可以在设计器里调整录入方式、展示内容和流转路径。
+      tags: [表单设计, 数据列表, 审批流程]
+      gallery:
+        - image: s2/login
+          title: S2 可视化开发平台登录页
+          caption: 在登录页切换界面语言，输入账号和密码进入平台。
+      path: M12 3L22 8L12 13L2 8Z M2 12L12 17L22 12 M2 16L12 21L22 16
+    - id: work-ai
+      title: ICAN Work 智能工作台
+      summary: 在工作台和企业微信里与 AI 专家协作。
+      detail: 从一个工作问题开始，请 AI 专家查找企业知识库里的资料、分析数据。需要补充条件时，沿着同一段对话继续追问，也可以让多位专家分工协作。
+      tags: [AI 专家, 企业知识库, 多轮对话]
+      gallery:
+        - image: work-ai/login
+          title: 智能工作台登录页
+          caption: 登录工作台后，可以向 AI 专家提问，也可以在同一段对话里继续补充条件。
+        - image: work-ai/plugins
+          title: 资源中心与插件库
+          caption: 在插件库查看每个插件支持的文件格式，选择合适的工具预览文档、编辑表格或制作幻灯片。
+        - image: work-ai/ontology
+          title: CRM 合同关系图
+          caption: 以合同为中心，在画布上标出客户与合同的一对多关系，并将「销售合同」和「合同」标记为等价对象。
+        - image: work-ai/trace
+          title: 多轮会话轨迹
+          caption: 沿时间线查看每轮提问、工具调用和回复。第三轮需要补充时间范围，第四轮的签约金额查询被拒绝。
+        - image: work-ai/decision
+          title: 查询决策路径
+          caption: 打开第四轮的决策路径，逐步查看系统如何理解问题、分派任务。右侧记录显示，权限核验未通过，查询在读取数据前停止。
+      path: M10 3Q11 11 19 12Q11 13 10 21Q9 13 1 12Q9 11 10 3Z M19 2V8 M16 5H22
+    - id: proj
+      title: 研发任务管理平台
+      summary: 从客户需求到版本上线，跟踪交付进度。
+      detail: 把客户线索整理成需求，拆成可分配的研发任务。开发、提测和上线各环节都能回看任务进展，方便团队一起核对交付范围。
+      tags: [需求拆分, 任务分配, 版本交付]
+      gallery:
+        - image: proj/board
+          title: 需求看板
+          caption: 按里程碑组织需求，拖动卡片调整安排，也可以切换到甘特图或日历查看排期。
+        - image: proj/tasks
+          title: 研发任务列表
+          caption: 按需求展开任务，核对负责人、截止时间和预估人天。切换到人员视图，可以查看每个人的日程。
+        - image: proj/inbox
+          title: 个人工作台
+          caption: 集中查看待办和临期事项。核对开发结果后，可以确认完成或驳回任务。
+        - image: proj/settings
+          title: 项目设置
+          caption: 在项目设置中管理代码仓库、CI/CD 和成员权限。项目归档后变为只读，不能再运行新的流水线。
+      path: M3 5H21V19H3Z M8 9V15 M12 9V12 M16 9V14
+- id: games
+  name: 趣味学习
+  items:
+    - id: river
+      title: 溯光 · 历史长河
+      summary: 沿着三维河岸，走进历史课本里的年代。
+      detail: 让历史复习从一次散步开始。沿河探索不同年代的场景，遇到历史事件就翻回对应的课本内容，再用年表串起先后顺序，用真题检验记忆。
+      tags: [三维探索, 历史年表, 中考真题]
+      shot: true
+    - id: sky
+      title: 云上邮差
+      summary: 和小满一起滑翔送信，解开云岛上的数学谜题。
+      detail: 背上邮包，从风车旁出发。在一座座漂浮的岛屿间寻找送信路线，沿途解开数学谜题，把信送到收件人手里。
+      tags: [云岛探索, 滑翔, 数学解谜]
+      shot: true
